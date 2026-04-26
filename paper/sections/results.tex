@@ -1,0 +1,60 @@
+\section{Results and Discussion}
+\subsection{Quantitative Comparison}
+Table~\ref{tab:model_comparison} summarizes model performance. The persistence baseline remains a strong benchmark, while the best advanced CNN-LSTM (ADV-T2) delivers competitive but slightly higher error.
+
+\begin{table}[h]
+\centering
+\caption{RMSE/MAE comparison on chronological test split.}
+\label{tab:model_comparison}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{RMSE} & \textbf{MAE} \\
+\midrule
+Previous-day baseline & 13.2550 & 8.6333 \\
+Random Forest & 13.3473 & 9.0335 \\
+CNN-LSTM-ADV-T2 (best CNN-LSTM) & 13.6369 & 9.5421 \\
+CNN-LSTM-ADV-T3 & 14.7134 & 11.1932 \\
+CNN-LSTM-ADV-T1 & 15.0354 & 11.3717 \\
+Linear Regression & 27.7029 & 20.7348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Although the best CNN-LSTM did not surpass the persistence baseline in this configuration, it substantially outperformed linear regression and demonstrated stable spatio-temporal learning behavior. The results indicate that AQI persistence is a strong local signal in Pune; therefore, future improvements should focus on exogenous-event modeling and richer spatial dependencies.
+
+\subsection{Empirical Visualizations}
+Figure~\ref{fig:empirical_analysis} summarizes key diagnostics generated from project outputs (run \texttt{python paper/scripts/generate\_paper\_figures.py} from the repository root to regenerate PNGs).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.48\linewidth]{figures/fig_pred_vs_actual.png}\hfill
+\includegraphics[width=0.48\linewidth]{figures/fig_feature_importance.png}\\[0.6em]
+\includegraphics[width=0.48\linewidth]{figures/fig_error_distribution.png}\hfill
+\includegraphics[width=0.48\linewidth]{figures/fig_aqi_heatmap.png}
+\caption{Chronological test-set analysis: (top-left) predicted vs.\ actual AQI; (top-right) Random Forest feature importance aggregated by base feature; (bottom-left) absolute error distribution; (bottom-right) spatial AQI heatmap ($5\times5$ grid).}
+\label{fig:empirical_analysis}
+\end{figure*}
+
+\subsection{Explainable Web Application Outputs}
+The Streamlit application supports spatial actual-vs-predicted maps, future forecasts, and model-insight panels. Optional screenshots (place files under \texttt{paper/figures/}):
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/app_actual_vs_predicted.png}
+\caption{Web application: spatial comparison of actual vs.\ predicted AQI (screenshot).}
+\label{fig:app_actual_pred}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/app_feature_importance.png}
+\caption{Web application: feature importance and analytics (screenshot).}
+\label{fig:app_feature_imp}
+\end{figure}
+
+\subsection{Error Analysis}
+Two observations are notable:
+\begin{enumerate}
+    \item Errors increase during high-variability AQI periods, suggesting sensitivity to abrupt pollution events.
+    \item Increased sequence horizon ($T=14$) improved advanced CNN-LSTM stability compared to shorter windows, but overfitting remains possible in heavier variants.
+\end{enumerate}

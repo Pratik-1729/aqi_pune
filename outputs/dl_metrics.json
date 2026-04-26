@@ -1,0 +1,30 @@
+{
+  "split_strategy": "chronological_train_val_test",
+  "seed": 42,
+  "dl_training_target": "next_day_aqi_residual_over_last_observed_aqi",
+  "best_model": "CNN-LSTM-ADV-T2",
+  "baseline_previous_day": {
+    "rmse": 13.254956965099234,
+    "mae": 8.633259696799538
+  },
+  "models": [
+    {
+      "name": "CNN-LSTM-ADV-T1",
+      "rmse": 15.035375601263569,
+      "mae": 11.371678039721054,
+      "best_val_loss": 0.7756767272949219
+    },
+    {
+      "name": "CNN-LSTM-ADV-T2",
+      "rmse": 13.636930277208776,
+      "mae": 9.542122083980269,
+      "best_val_loss": 0.7608147263526917
+    },
+    {
+      "name": "CNN-LSTM-ADV-T3",
+      "rmse": 14.713367507630927,
+      "mae": 11.193167820784574,
+      "best_val_loss": 0.7596853375434875
+    }
+  ]
+}

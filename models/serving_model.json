@@ -1,0 +1,6 @@
+{
+  "framework": "sklearn",
+  "name": "random_forest",
+  "rmse": 13.34733948006826,
+  "path": "models\\rf.pkl"
+}

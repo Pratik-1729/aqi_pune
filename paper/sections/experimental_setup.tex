@@ -1,0 +1,20 @@
+\section{Experimental Setup}
+\subsection{Dataset and Split Strategy}
+The processed dataset spans 1095 daily records over 25 grids. After feature engineering and sequence construction with $T=14$, the final tensor sizes are:
+\begin{itemize}
+    \item $X$: $(1075, 14, 25, 19)$
+    \item $Y$: $(1075, 25)$
+\end{itemize}
+All experiments use chronological splitting to prevent information leakage: training (first 64\%), validation (next 16\%), and testing (last 20\%).
+
+\subsection{Compared Models}
+We compare:
+\begin{itemize}
+    \item Linear Regression.
+    \item Random Forest Regressor.
+    \item Previous-day persistence baseline.
+    \item Advanced CNN-LSTM variants (T1, T2, T3).
+\end{itemize}
+
+\subsection{Implementation Details}
+The implementation uses Python with TensorFlow/Keras for deep learning, scikit-learn for ML baselines \cite{breiman2001randomforest,scikitlearn_persistence}, and Streamlit with PyDeck for deployment and visualization. Meteorological and pollutant forecast inputs are obtained through Open-Meteo APIs \cite{openmeteo}. All reported metrics are computed on chronological test windows and aggregated across all grids and dates.

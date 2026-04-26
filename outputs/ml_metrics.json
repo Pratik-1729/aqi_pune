@@ -1,0 +1,16 @@
+{
+  "split_strategy": "chronological_80_20",
+  "best_model": "random_forest",
+  "baseline_previous_day": {
+    "rmse": 13.254956965099234,
+    "mae": 8.633259696799538
+  },
+  "linear_regression": {
+    "rmse": 27.70288991707995,
+    "mae": 20.73482950863726
+  },
+  "random_forest": {
+    "rmse": 13.34733948006826,
+    "mae": 9.03349391500354
+  }
+}
