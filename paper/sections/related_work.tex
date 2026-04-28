@@ -1,4 +1,0 @@
-\section{Related Work}
-Recent AQI prediction studies commonly use LSTM, GRU, Transformer, and graph-based architectures for temporal and spatio-temporal forecasting \cite{hochreiter1997lstm,vaswani2017attention}. CNN-based temporal feature extractors are widely used to capture local patterns in multivariate sequences, while LSTMs remain practical for medium-length dependencies and interpretable temporal behavior in deployment-oriented systems.
-
-Hybrid CNN-LSTM models are particularly relevant when data can be arranged as grid-wise or station-wise tensors, enabling convolutional extraction followed by sequence aggregation. However, many published models are evaluated on random splits, which can overestimate performance due to temporal leakage. In operational forecasting, chronological evaluation is essential. This work emphasizes chronological validation and practical explainability support in an integrated application.
